@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tournament Live Scoring</title>
+    <title>Region 5 Live Scoring</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
         .active-tab { border-bottom: 4px solid #15803d; color: #15803d; }
@@ -75,24 +75,78 @@
         }
 
         input::-webkit-outer-spin-button, input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+        
+        .header-gradient {
+            background: linear-gradient(180deg, #064e3b 0%, #14532d 100%);
+        }
+
+        /* School Logo Banner */
+        .school-banner {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            padding: 12px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(8px);
+            margin-top: 20px;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .school-logo {
+            width: 44px;
+            height: 44px;
+            object-fit: contain;
+            border-radius: 8px;
+            background: white;
+            padding: 4px;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.2);
+            transition: transform 0.2s;
+        }
+
+        .school-logo:hover {
+            transform: scale(1.1);
+        }
     </style>
 </head>
 <body class="bg-gray-100 min-h-screen font-sans text-gray-900">
 
-    <header class="bg-green-800 text-white shadow-md sticky top-0 z-50">
-        <div class="max-w-5xl mx-auto px-4 py-4 flex justify-between items-center">
-            <h1 class="text-xl font-bold tracking-tight">⛳ GOLF LIVE</h1>
-            <button onclick="refreshData()" class="p-2 hover:bg-green-700 rounded-full transition" title="Refresh Data">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
-                </svg>
-            </button>
+    <header class="header-gradient text-white shadow-xl sticky top-0 z-50">
+        <div class="max-w-5xl mx-auto px-4 py-8">
+            <div class="relative flex flex-col items-center">
+                <!-- Refresh Button Positioned Top Right -->
+                <div class="absolute right-0 top-0">
+                    <button onclick="refreshData()" class="p-2 bg-white/10 hover:bg-white/20 rounded-xl transition-all active:scale-95 shadow-inner" title="Refresh Data">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                        </svg>
+                    </button>
+                </div>
+                
+                <!-- Massive Centered Title -->
+                <div class="flex flex-col items-center text-center w-full">
+                    <div class="flex items-center justify-center space-x-4 mb-2">
+                        <span class="text-4xl sm:text-5xl">⛳</span>
+                        <h1 class="text-4xl sm:text-6xl font-black tracking-tighter uppercase italic leading-tight">Region 5</h1>
+                    </div>
+                    <span class="text-sm sm:text-lg font-bold tracking-[0.5em] text-green-300 uppercase opacity-90 drop-shadow-md">Live Scoring Hub</span>
+                    
+                    <!-- School Logo Banner with provided links -->
+                    <div id="school-logo-banner" class="school-banner">
+                        <!-- Logos populated by JS -->
+                    </div>
+                </div>
+            </div>
         </div>
-        <div class="flex justify-center bg-white text-gray-500 text-xs sm:text-sm font-bold uppercase border-b overflow-x-auto">
-            <button onclick="setView('leaderboard')" id="tab-leaderboard" class="px-4 py-4 active-tab whitespace-nowrap">Individuals</button>
-            <button onclick="setView('teams')" id="tab-teams" class="px-4 py-4 whitespace-nowrap">Teams</button>
-            <button onclick="setView('scores')" id="tab-scores" class="px-4 py-4 whitespace-nowrap">Player Scores</button>
-            <button onclick="setView('input')" id="tab-input" class="px-4 py-4 whitespace-nowrap">Enter Scores</button>
+
+        <!-- Navigation Tabs -->
+        <div class="flex justify-center bg-white text-gray-500 text-xs sm:text-sm font-bold uppercase border-b shadow-sm overflow-x-auto">
+            <button onclick="setView('leaderboard')" id="tab-leaderboard" class="px-6 py-5 active-tab whitespace-nowrap transition-colors hover:text-green-700">Individuals</button>
+            <button onclick="setView('teams')" id="tab-teams" class="px-6 py-5 whitespace-nowrap transition-colors hover:text-green-700">Teams</button>
+            <button onclick="setView('scores')" id="tab-scores" class="px-6 py-5 whitespace-nowrap transition-colors hover:text-green-700">Player Scores</button>
+            <button onclick="setView('input')" id="tab-input" class="px-6 py-5 whitespace-nowrap transition-colors hover:text-green-700">Enter Scores</button>
         </div>
     </header>
 
@@ -185,8 +239,25 @@
     </main>
 
     <script>
-        // Updated URL provided by the user
         const DEPLOY_URL = "https://script.google.com/macros/s/AKfycbzZob3wO7GbG1G3l9mNd3TozlqQpyMe4ekgdvuJev3v1549jpm3t2ovnG9wLZ5cVwgzxw/exec";
+
+        // Official Region 5 School Logos
+        const SCHOOLS = [
+            { name: "Box Elder", url: "https://cmsv2-assets.apptegy.net/uploads/7672/logo/9154/bee_new.png" },
+            { name: "Bonneville", url: "https://core-docs.s3.amazonaws.com/weber_school_district__ut_ar/article/image/large_b2cffc0f-68ec-428c-a650-81767d56453b.png" },
+            { name: "West Field", url: "https://assets.hometownticketing.com/clients/westfield/logos/school_logo_ebc133bd.png" },
+            { name: "Fremont", url: "https://assets.hometownticketing.com/clients/fremontathletics/logos/school_logo_c1182661.png" },
+            { name: "Northridge", url: "https://sportshub2-uploads.vnn-prod.zone/files/sites/429/2020/09/29204806/KnightVectorGraphic.png" },
+            { name: "Clearfield", url: "https://cmsv2-assets.apptegy.net/uploads/22258/file/3291122/77646c73-243c-4814-b16b-1a9a686cfc78.png" },
+            { name: "Roy", url: "https://cmsv2-assets.apptegy.net/uploads/25031/file/5081095/46ab505e-f612-4145-9e63-ec68e8782242.jpeg" }
+        ];
+
+        function initLogos() {
+            const banner = document.getElementById('school-logo-banner');
+            banner.innerHTML = SCHOOLS.map(school => `
+                <img src="${school.url}" alt="${school.name}" title="${school.name}" class="school-logo" onerror="this.src='https://placehold.co/100?text=${school.name.charAt(0)}'">
+            `).join('');
+        }
 
         function setView(view) {
             document.querySelectorAll('.view').forEach(el => el.classList.add('hidden'));
@@ -315,8 +386,6 @@
                     return;
                 }
                 
-                // Extra strict filter for actual players (Rows 4-7 column A)
-                // This ensures "HOLE" and "PAR" never become input buttons
                 const actualPlayers = players.filter(name => {
                     if (!name) return false;
                     const n = name.toString().trim().toUpperCase();
@@ -408,7 +477,10 @@
             if (active === 'tab-scores') fetchPlayerScores();
         }
 
-        window.onload = () => fetchLeaderboard('individual');
+        window.onload = () => {
+            initLogos();
+            fetchLeaderboard('individual');
+        };
     </script>
 </body>
 </html>
